@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赛博塔罗今日签</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at top left, rgba(255, 91, 219, 0.35), transparent 34%),
+        radial-gradient(circle at top right, rgba(0, 229, 255, 0.32), transparent 28%),
+        radial-gradient(circle at bottom, rgba(126, 87, 255, 0.35), transparent 40%),
+        linear-gradient(135deg, #090017 0%, #12072f 45%, #020617 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.75) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px);
+      background-size: 38px 38px, 72px 72px;
+      background-position: 0 0, 20px 30px;
+      opacity: 0.22;
+      pointer-events: none;
+      animation: starMove 28s linear infinite;
+    }
+
+    @keyframes starMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(-80px); }
+    }
+
+    .page {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 28px 18px 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      text-align: center;
+      padding-top: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      color: #d8f7ff;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.16);
+    }
+
+    h1 {
+      margin: 22px 0 10px;
+      font-size: 38px;
+      line-height: 1.1;
+      letter-spacing: 1px;
+      text-shadow:
+        0 0 18px rgba(255, 78, 222, 0.65),
+        0 0 36px rgba(0, 229, 255, 0.35);
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 360px;
+      color: rgba(255,255,255,0.76);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .glass {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow:
+        0 18px 50px rgba(0,0,0,0.32),
+        inset 0 0 28px rgba(255,255,255,0.04);
+      backdrop-filter: blur(18px);
+    }
+
+    .start-card {
+      text-align: center;
+    }
+
+    .moon {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 6px auto 18px;
+      background:
+        radial-gradient(circle at 35% 32%, #ffffff 0 6%, transparent 7%),
+        radial-gradient(circle at 64% 68%, #ffffff 0 4%, transparent 5%),
+        linear-gradient(135deg, #f9e7ff, #9bf1ff 45%, #b59cff);
+      box-shadow:
+        0 0 28px rgba(155, 241, 255, 0.7),
+        0 0 70px rgba(255, 91, 219, 0.38);
+      position: relative;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      right: -16px;
+      top: -4px;
+      background: #12072f;
+      opacity: 0.78;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #090017;
+      background: linear-gradient(135deg, #9bf1ff, #ff72dd 52%, #ffe66d);
+      box-shadow:
+        0 0 24px rgba(255, 114, 221, 0.45),
+        0 10px 30px rgba(0,0,0,0.26);
+      transition: transform .18s ease, filter .18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn.secondary {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: none;
+    }
+
+    .btn.small {
+      width: auto;
+      padding: 10px 15px;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .tarot-card {
+      height: 172px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04)),
+        radial-gradient(circle at top, rgba(255, 114, 221, 0.36), transparent 45%),
+        linear-gradient(160deg, #1a0a3d, #050816);
+      box-shadow:
+        0 14px 35px rgba(0,0,0,0.35),
+        0 0 20px rgba(0, 229, 255, 0.12);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .tarot-card:hover {
+      transform: translateY(-8px) rotate(-1deg);
+      box-shadow:
+        0 18px 48px rgba(0,0,0,0.42),
+        0 0 28px rgba(255, 114, 221, 0.35);
+    }
+
+    .tarot-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .tarot-card::after {
+      content: "✦";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 42px;
+      color: rgba(255,255,255,0.86);
+      text-shadow:
+        0 0 14px rgba(155, 241, 255, 0.88),
+        0 0 28px rgba(255, 114, 221, 0.62);
+    }
+
+    .card-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.66);
+      letter-spacing: 1px;
+    }
+
+    .shuffle-tip {
+      text-align: center;
+      color: rgba(255,255,255,0.72);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .date {
+      color: rgba(255,255,255,0.65);
+      font-size: 13px;
+    }
+
+    .card-name {
+      margin: 10px 0 4px;
+      font-size: 30px;
+      font-weight: 900;
+      text-shadow: 0 0 22px rgba(155, 241, 255, 0.58);
+    }
+
+    .orientation {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(155, 241, 255, 0.14);
+      border: 1px solid rgba(155, 241, 255, 0.28);
+      color: #c9f8ff;
+      font-size: 13px;
+    }
+
+    .big-card {
+      width: 164px;
+      height: 246px;
+      margin: 18px auto;
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.28);
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,0.35), transparent 22%),
+        radial-gradient(circle at 50% 70%, rgba(255,114,221,0.32), transparent 42%),
+        linear-gradient(150deg, #20104b, #08111f);
+      box-shadow:
+        0 20px 55px rgba(0,0,0,0.46),
+        0 0 42px rgba(155, 241, 255, 0.2);
+      animation: flipIn .58s ease both;
+    }
+
+    @keyframes flipIn {
+      from {
+        opacity: 0;
+        transform: rotateY(90deg) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: rotateY(0) translateY(0);
+      }
+    }
+
+    .big-card-inner {
+      position: absolute;
+      inset: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.23);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+    }
+
+    .big-symbol {
+      font-size: 54px;
+      margin-bottom: 12px;
+      text-shadow: 0 0 22px rgba(255,255,255,0.55);
+    }
+
+    .big-card-title {
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .big-card-en {
+      margin-top: 6px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.58);
+    }
+
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 14px 0 2px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.17);
+      font-size: 13px;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .info {
+      padding: 15px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .info h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #d8f7ff;
+    }
+
+    .info p {
+      margin: 0;
+      color: rgba(255,255,255,0.78);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .stars {
+      color: #ffe66d;
+      letter-spacing: 2px;
+      text-shadow: 0 0 14px rgba(255, 230, 109, 0.35);
+      font-size: 17px;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .color-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      box-shadow: 0 0 18px rgba(255,255,255,0.32);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .actions {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 30px;
+      transform: translateX(-50%);
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.72);
+      color: #fff;
+      font-size: 14px;
+z-index: 10;
+opacity: 0;
+pointer-events: none;
+transition: opacity .2s ease, transform .2s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-6px);
+}
+.disclaimer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.52);
+  line-height: 1.6;
+}
+@media (max-width: 420px) {
+  h1 {
+    font-size: 34px;
+  }
+  .tarot-card {
+    height: 156px;
+  }
+  .page {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+<section id="home" class="hero">
+<div class="badge">✦ 今日宇宙信号已接入 ✦</div>
+<h1>赛博塔罗
+今日签</h1>
+<p class="subtitle">
+抽一张今日塔罗牌，看看本日运势、幸运色、命定外卖，以及你今天适合如何优雅地和世界周旋。
+</p>
+  <div class="glass start-card">
+    <div class="moon"></div>
+    <p class="subtitle">
+      闭眼三秒，想一想今天最想知道的事。<br/>
+      不一定准，但外卖建议可以参考。
+    </p>
+    <div style="height: 18px;"></div>
+    <button class="btn" onclick="goDraw()">开始抽取今日签</button>
+  </div>
+  <p class="disclaimer">
+    本结果仅供娱乐和自我观察，不构成现实决策建议。
+  </p>
+</section>
+<section id="draw" class="hidden">
+  <div class="glass">
+    <h2 class="section-title">请选择一张牌</h2>
+    <p class="shuffle-tip">
+      命运正在洗牌，外卖软件正在旁听。<br/>
+      凭直觉选一张，别让理性打断玄学。
+    </p>
+    <div class="cards">
+      <div class="tarot-card" onclick="drawCard(0)">
+        <div class="card-label">CARD 01</div>
+      </div>
+      <div class="tarot-card" onclick="drawCard(1)">
+        <div class="card-label">CARD 02</div>
+      </div>
+      <div class="tarot-card" onclick="drawCard(2)">
+        <div class="card-label">CARD 03</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" onclick="backHome()">返回首页</button>
+    </div>
+  </div>
+</section>
+<section id="result" class="hidden">
+  <div class="glass">
+    <div class="result-header">
+      <div class="date" id="todayText"></div>
+      <div class="card-name" id="cardName"></div>
+      <div class="orientation" id="orientation"></div>
+    </div>
+    <div class="big-card">
+      <div class="big-card-inner">
+        <div class="big-symbol" id="symbol"></div>
+        <div class="big-card-title" id="bigCardTitle"></div>
+        <div class="big-card-en" id="bigCardEn"></div>
+      </div>
+    </div>
+    <div class="keywords" id="keywords"></div>
+    <div class="grid">
+      <div class="info">
+        <h3>今日综合运势</h3>
+        <p class="stars" id="stars"></p>
+        <p id="overall"></p>
+      </div>
+      <div class="info">
+        <h3>工作 / 学习</h3>
+        <p id="work"></p>
+      </div>
+      <div class="info">
+        <h3>感情 / 人际</h3>
+        <p id="relationship"></p>
+      </div>
+      <div class="info">
+        <h3>财运 / 消费</h3>
+        <p id="money"></p>
+      </div>
+      <div class="info">
+        <h3>今日幸运色</h3>
+        <div class="color-row">
+          <span class="color-dot" id="colorDot"></span>
+          <p id="luckyColor"></p>
+        </div>
+      </div>
+      <div class="info">
+        <h3>今日命定外卖</h3>
+        <p id="food"></p>
+      </div>
+      <div class="info">
+        <h3>今日精神状态</h3>
+        <p id="meme"></p>
+      </div>
+      <div class="info">
+        <h3>今日选择建议</h3>
+        <p id="choice"></p>
+      </div>
+      <div class="info">
+        <h3>今日避雷</h3>
+        <p id="avoid"></p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="copyShareText()">复制分享文案</button>
+      <button class="btn secondary" onclick="restart()">重新抽一次</button>
+    </div>
+  </div>
+  <p class="disclaimer">
+    本结果仅供娱乐和自我观察，不构成现实决策建议。
+  </p>
+</section>
+</main>
+
+<div id="toast" class="toast">已复制，可以去分享啦</div>
+
+<script>
+const cards = [
+{
+name: "愚者",
+en: "The Fool",
+symbol: "🛤️",
+keywords: ["新开始", "冒险", "轻装上阵"],
+color: ["天空蓝", "#87CEEB"],
+food: "泰式猪脚饭",
+drink: "气泡水",
+avoid: "不要在完全没看评价的店里豪赌人生。",
+upright: {
+orientation: "正位",
+stars: 4,
+overall: "今天适合开启一点新东西。哪怕只是换一条上班路线，宇宙也会觉得你很有探索精神。",
+work: "适合开新坑、提新想法，但记得保存文件，别让灵感裸奔。",
+relationship: "可以主动一点，不要把每一句话都分析成论文。",
+money: "适合小额尝鲜，不适合大额冲动消费。",
+meme: "不知道会怎样，但我已经点了确认。",
+choice: "选择那个让你有点兴奋、但不会让你破产的选项。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天容易凭感觉冲太快，建议先看路，再谈自由。",
+work: "别急着答应新任务，先确认需求不是玄学谜语。",
+relationship: "少一点脑补，多一点确认。",
+money: "容易被新奇玩意吸引，下单前先冷静三分钟。",
+meme: "灵魂想冒险，钱包说你冷静。",
+choice: "今天适合先观察，不急着跳进新坑。"
+}
+},
+{
+name: "魔术师",
+en: "The Magician",
+symbol: "✨",
+keywords: ["行动力", "表达", "资源整合"],
+color: ["电子紫", "#9B5CFF"],
+food: "牛肉饭",
+drink: "冰美式",
+avoid: "不要同时开太多窗口，CPU 会抗议。",
+upright: {
+orientation: "正位",
+stars: 5,
+overall: "今天你的执行力在线，适合把想法变成动作。",
+work: "适合汇报、谈方案、推进项目，表达会比平时更有说服力。",
+relationship: "适合主动沟通，你今天的嘴像装了高阶插件。",
+money: "可以为效率工具或实用物品消费。",
+meme: "今天不是摸鱼，是在后台编译人生。",
+choice: "别只想，开始做。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天可能想法很多，但执行有点断网。",
+work: "注意别画大饼，先完成一个最小版本。",
+relationship: "别用漂亮话糊弄真实问题。",
+money: "警惕被营销话术拿捏。",
+meme: "脑内发布会很成功，现实进度条 1%。",
+choice: "少说一点，多落地一点。"
+}
+},
+{
+name: "女祭司",
+en: "The High Priestess",
+symbol: "🌙",
+keywords: ["直觉", "沉静", "隐藏信息"],
+color: ["月光银", "#D8DEE9"],
+food: "热汤面",
+drink: "乌龙茶",
+avoid: "不要在情绪最满的时候做最终决定。",
+upright: {
+orientation: "正位",
+stars: 3,
+overall: "今天适合相信直觉，也适合安静观察。答案可能已经在你心里缓存好了。",
+work: "适合分析、整理资料、做幕后判断。",
+relationship: "不用急着回应所有人，先听听自己的感受。",
+money: "适合理性消费，别被神秘优惠券迷惑。",
+meme: "本人今日低功耗运行，请勿连续发送语音。",
+choice: "先看清楚，再行动。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天可能有点敏感，容易把小信号解读成连续剧。",
+work: "信息不全时不要盲目拍板。",
+relationship: "别把已读不回直接翻译成宇宙审判。",
+money: "不要因为焦虑去消费。",
+meme: "今日脑补系统过载，建议重启。",
+choice: "遇事先确认，不要靠猜。"
+}
+},
+{
+name: "女皇",
+en: "The Empress",
+symbol: "🌹",
+keywords: ["丰盛", "享受", "被照顾"],
+color: ["玫瑰粉", "#FF8BCB"],
+food: "奶油意面",
+drink: "草莓奶昔",
+avoid: "不要把犒劳自己升级成透支自己。",
+upright: {
+orientation: "正位",
+stars: 4,
+overall: "今天适合对自己好一点，生活需要一点甜度和柔软。",
+work: "适合创意、美感、内容表达类任务。",
+relationship: "适合约饭、聊天、释放温柔信号。",
+money: "可以适度犒劳自己，但别被精致生活绑架。",
+meme: "今天不想吃苦，只想吃点好的。",
+choice: "选择让你更舒服、更有生命力的事。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天可能有点懒散或过度沉溺舒适区。",
+work: "拖延感上升，先做最小的一步。",
+relationship: "别为了照顾别人忽略自己。",
+money: "甜品可以买，购物车别全清。",
+meme: "身体想当女皇，余额提醒我还在上班。",
+choice: "宠爱自己，但不要放纵自己。"
+}
+},
+{
+name: "皇帝",
+en: "The Emperor",
+symbol: "👑",
+keywords: ["秩序", "掌控", "责任"],
+color: ["勃艮第红", "#7B1E3A"],
+food: "猪脚饭",
+drink: "无糖茶",
+avoid: "不要用控制欲伪装安全感。",
+upright: {
+orientation: "正位",
+stars: 4,
+overall: "今天适合建立秩序，把混乱的事情一件件摆正。",
+work: "适合定计划、分任务、做决策。",
+relationship: "表达态度可以坚定，但别像开会。",
+money: "适合预算管理和长期规划。",
+meme: "今日人设：冷静、有序、午饭必须顶饱。",
+choice: "选择更稳定、更可控的方案。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天容易因为想掌控一切而疲惫。",
+work: "别什么都自己扛，适当分出去。",
+relationship: "少一点命令语气，多一点商量空间。",
+money: "不要为了面子消费。",
+meme: "我以为我在掌控全局，其实是在加班。",
+choice: "放松一点，不必每件事都赢。"
+}
+},
+{
+name: "恋人",
+en: "The Lovers",
+symbol: "💞",
+keywords: ["选择", "关系", "心动"],
+color: ["珊瑚橙", "#FF7F50"],
+food: "双拼饭",
+drink: "珍珠奶茶",
+avoid: "不要在两个选择之间反复横跳到天亮。",
+upright: {
+orientation: "正位",
+stars: 4,
+overall: "今天的主题是选择与连接。你会更清楚自己真正偏向什么。",
+work: "适合协作沟通，找对搭子效率翻倍。",
+relationship: "适合表达好感或修复小误会。",
+money: "适合为体验和关系小额消费。",
+meme: "今天的选择困难症，被奶茶双拼治好了。",
+choice: "听听心里的偏好，它可能比数据更诚实。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天容易纠结，选项越多越像精神迷宫。",
+work: "不要同时站太多队，明确优先级。",
+relationship: "别用试探代替沟通。",
+money: "别因为情绪买单。",
+meme: "成年人最难的不是恋爱，是中午吃什么。",
+choice: "减少选项，先做一个不会后悔的小决定。"
+}
+},
+{
+name: "战车",
+en: "The Chariot",
+symbol: "🚀",
+keywords: ["冲刺", "胜利", "目标感"],
+color: ["霓虹蓝", "#00E5FF"],
+food: "汉堡套餐",
+drink: "拿铁",
+avoid: "不要为了速度忽略方向。",
+upright: {
+orientation: "正位",
+stars: 5,
+overall: "今天适合冲刺，行动力像开了加速器。",
+work: "适合推进卡住的任务，尤其适合处理明确目标。",
+relationship: "主动约、主动说，别在原地等信号。",
+money: "适合为效率和通勤消费。",
+meme: "今日状态：油门踩下去，灵魂系好安全带。",
+choice: "选那个能让你向前一步的方案。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天容易急躁，像开车没导航。",
+work: "先确认目标，再开始狂奔。",
+relationship: "别把催促当关心。",
+money: "冲动消费风险高，慎点支付。",
+meme: "我很努力，但努力方向可能在绕城高速。",
+choice: "先停一下，校准方向。"
+}
+},
+{
+name: "力量",
+en: "Strength",
+symbol: "🦁",
+keywords: ["温柔", "韧性", "自控"],
+color: ["暖杏色", "#F6B26B"],
+food: "鸡汤饭",
+drink: "蜂蜜柚子茶",
+avoid: "不要把硬撑误认为强大。",
+upright: {
+orientation: "正位",
+stars: 4,
+overall: "今天你的温柔不是软弱，是一种稳定输出。",
+work: "适合处理棘手沟通，用耐心赢过硬刚。",
+relationship: "适合释放善意，也适合坚定边界。",
+money: "适合健康、实用型消费。",
+meme: "今天不发疯，今天驯服发疯。",
+choice: "用柔软的方式坚持。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天电量不算满，别强行扮演无敌大人。",
+work: "遇到压力先拆分，不要一口吞项目。",
+relationship: "如果累了，可以少说一点。",
+money: "别用购物安慰过度疲惫。",
+meme: "狮子也有不想营业的时候。",
+choice: "允许自己慢一点。"
+}
+},
+{
+name: "隐士",
+en: "The Hermit",
+symbol: "🕯️",
+keywords: ["独处", "沉淀", "思考"],
+color: ["午夜蓝", "#1F2A44"],
+food: "云吞面",
+drink: "热茶",
+avoid: "不要把所有消息都当成立刻要回复的任务。",
+upright: {
+orientation: "正位",
+stars: 3,
+overall: "今天适合独处充电，安静也是一种高级续航。",
+work: "适合深度思考、复盘、处理复杂问题。",
+relationship: "可以暂时降低社交频率，不必强行热闹。",
+money: "适合克制消费，买真正需要的。",
+meme: "我的社交电量不足，请勿连续发送语音。",
+choice: "选择让自己恢复能量的环境。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天容易把自己关得太久，适当和外界连接一下。",
+work: "别一个人闷头解谜，必要时求助。",
+relationship: "沉默可以，但别让对方全靠猜。",
+money: "别因为孤独乱买东西。",
+meme: "闭关太久，Wi-Fi 都以为我退网了。",
+choice: "适度打开门缝，让风进来。"
+}
+},
+{
+name: "命运之轮",
+en: "Wheel of Fortune",
+symbol: "🎡",
+keywords: ["变化", "转机", "随机"],
+color: ["幸运金", "#FFD166"],
+food: "麻辣香锅",
+drink: "水果茶",
+avoid: "不要对临时变化过度上头。",
+upright: {
+orientation: "正位",
+stars: 4,
+overall: "今天可能出现小转机，变化未必是坏事。",
+work: "适合顺势调整计划，不必死守原方案。",
+relationship: "可能有意外消息，保持开放心态。",
+money: "适合把握小机会，但别赌大的。",
+meme: "命运转了一下，外卖满减也刚好凑上。",
+choice: "顺势而为，别和变化硬刚。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天计划可能赶不上变化，建议预留缓冲。",
+work: "重要事项提前备份、提前确认。",
+relationship: "别因为小插曲就否定全局。",
+money: "不适合碰运气式消费。",
+meme: "命运之轮今天像卡顿的转盘。",
+choice: "选择有备用方案的那条路。"
+}
+},
+{
+name: "正义",
+en: "Justice",
+symbol: "⚖️",
+keywords: ["平衡", "判断", "规则"],
+color: ["云朵白", "#F5F7FA"],
+food: "轻食碗",
+drink: "低糖豆乳",
+avoid: "不要在没了解全貌前急着下结论。",
+upright: {
+orientation: "正位",
+stars: 4,
+overall: "今天适合理性判断，把事情摆到台面上说清楚。",
+work: "适合处理合同、规则、流程和复盘。",
+relationship: "公平沟通很重要，不要只讲情绪不讲事实。",
+money: "适合算账、做预算、清理订阅。",
+meme: "今日审判：奶茶可以喝，但糖分有罪。",
+choice: "选择更公平、更长期稳妥的方案。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天容易觉得不公平，但先别急着开庭。",
+work: "注意流程漏洞，别口头说完就当完成。",
+relationship: "别翻旧账翻成连续剧。",
+money: "避免因为一时不爽而花钱。",
+meme: "今天的我像法官，但证据还在加载。",
+choice: "先收集信息，再做判断。"
+}
+},
+{
+name: "倒吊人",
+en: "The Hanged Man",
+symbol: "🙃",
+keywords: ["暂停", "换角度", "等待"],
+color: ["薄荷绿", "#8EE6C9"],
+food: "寿司",
+drink: "青柠苏打",
+avoid: "不要把暂停误解成失败。",
+upright: {
+orientation: "正位",
+stars: 3,
+overall: "今天适合换个角度看问题，暂停不是摆烂，是系统更新。",
+work: "暂时卡住的问题，换方法可能更快。",
+relationship: "别急着逼答案，给彼此一点空间。",
+money: "适合观望，不适合立刻下重注。",
+meme: "我不是没进展，我是在倒着加载人生。",
+choice: "先停一停，答案会更清楚。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天可能卡在犹豫里太久，需要做一个小动作打破僵局。",
+work: "不要一直等完美时机。",
+relationship: "别用沉默逃避沟通。",
+money: "不要因为拖延错过该处理的账单。",
+meme: "暂停键按太久，系统问我要不要退出。",
+choice: "迈出一个小步，比继续纠结更有效。"
+}
+},
+{
+name: "死神",
+en: "Death",
+symbol: "🦋",
+keywords: ["结束", "转化", "更新"],
+color: ["黑巧棕", "#3B2F2F"],
+food: "蔬菜汤",
+drink: "柠檬水",
+avoid: "不要抱着已经不适合你的旧习惯不放。",
+upright: {
+orientation: "正位",
+stars: 3,
+overall: "今天适合告别旧状态，给自己一次版本更新。",
+work: "适合清理无效任务、结束拖延已久的事项。",
+relationship: "有些旧情绪可以放下了。",
+money: "适合断舍离，不适合买重复功能的东西。",
+meme: "今日重启：删除缓存，释放灵魂内存。",
+choice: "选择让你变轻的那件事。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "你可能知道该改变，但还舍不得按下确认。",
+work: "别继续维护一个明显低效的流程。",
+relationship: "不要反复回到旧情绪里加班。",
+money: "别为过去的选择继续付费。",
+meme: "系统提示更新，我点了稍后提醒。",
+choice: "承认变化，然后慢慢开始。"
+}
+},
+{
+name: "节制",
+en: "Temperance",
+symbol: "🍵",
+keywords: ["平衡", "调和", "恢复"],
+color: ["海盐蓝", "#7DD3FC"],
+food: "关东煮",
+drink: "温水",
+avoid: "不要一边说养生一边深夜加辣。",
+upright: {
+orientation: "正位",
+stars: 4,
+overall: "今天适合找回平衡，别太满，也别太空。",
+work: "适合协调资源、调整节奏、修补细节。",
+relationship: "适合温和沟通，把话说软一点。",
+money: "适合适度消费，别极端节省也别放飞。",
+meme: "今天主打一个：精神微醺，行为克制。",
+choice: "选择中间路线，别走极端。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天节奏容易失衡，要么太赶，要么太散。",
+work: "优先处理一件事，不要多线程崩溃。",
+relationship: "避免情绪过量输出。",
+money: "别在补偿心理下乱花钱。",
+meme: "我的人生配方今天盐放多了。",
+choice: "先把节奏调回来。"
+}
+},
+{
+name: "恶魔",
+en: "The Devil",
+symbol: "😈",
+keywords: ["欲望", "诱惑", "上头"],
+color: ["莓果紫", "#8A2BE2"],
+food: "炸鸡",
+drink: "全糖奶茶",
+avoid: "不要被短暂快乐完全牵着走。",
+upright: {
+orientation: "正位",
+stars: 3,
+overall: "今天诱惑很多，快乐也很多，但别让欲望接管方向盘。",
+work: "警惕拖延和分心，尤其是短视频黑洞。",
+relationship: "别用暧昧刺激代替真实沟通。",
+money: "容易冲动下单，建议先放购物车冷静。",
+meme: "今天不是我想喝奶茶，是奶茶先动的手。",
+choice: "快乐可以有，但别让它反过来控制你。"
+},
+reversed: {
+orientation: "逆位",
+stars: 3,
+overall: "今天有机会摆脱某个小依赖，比如拖延、熬夜或乱点外卖。",
+work: "适合切断干扰源，重新找回主动权。",
+relationship: "少一点拉扯，多一点清醒。",
+money: "适合取消没必要的订阅或购物计划。",
+meme: "我宣布：今天暂时不被奶茶统治。",
+choice: "选那个能让你更自由的决定。"
+}
+},
+{
+name: "高塔",
+en: "The Tower",
+symbol: "⚡",
+keywords: ["突发", "重建", "预警"],
+color: ["烟灰紫", "#8B7D9A"],
+food: "粥加小菜",
+drink: "热豆浆",
+avoid: "不要在情绪地震时做重大决定。",
+upright: {
+orientation: "正位",
+stars: 2,
+overall: "今天可能有临时变化。别慌，先稳住，再处理。",
+work: "重要文件记得保存，重要消息记得确认。",
+relationship: "不适合用气话测试关系。",
+money: "不建议冲动购物，尤其是贵的。",
+meme: "人生可以重启，但文档必须备份。",
+choice: "选择稳妥方案，不要硬刚。"
+},
+reversed: {
+orientation: "逆位",
+stars: 3,
+overall: "今天有小波动，但你有机会提前避坑。",
+work: "提前检查细节，能避免后面返工。",
+relationship: "小误会及时解释，不要放任发酵。",
+money: "适合保守消费。",
+meme: "危机还没来，我已经开始保存草稿。",
+choice: "预防比补救更省心。"
+}
+},
+{
+name: "星星",
+en: "The Star",
+symbol: "⭐",
+keywords: ["希望", "疗愈", "灵感"],
+color: ["星光蓝", "#A7C7E7"],
+food: "水果捞",
+drink: "白桃乌龙",
+avoid: "不要因为短暂低落否定长期可能。",
+upright: {
+orientation: "正位",
+stars: 5,
+overall: "今天有希望感，适合许愿，也适合做一点让未来变好的小事。",
+work: "灵感在线，适合创作、规划、整理方向。",
+relationship: "适合温柔表达，关系会更轻盈。",
+money: "适合为成长、审美、体验投资一点。",
+meme: "今天的宇宙像给我开了柔光滤镜。",
+choice: "选那个让你更接近理想生活的动作。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天可能有点泄气，但星星不是消失了，只是被云挡住。",
+work: "别因为一次不顺否定全部努力。",
+relationship: "需要一点安全感，但别过度索取。",
+money: "不适合为焦虑买单。",
+meme: "好运还在路上，只是导航走了慢速路线。",
+choice: "先照顾心情，再谈效率。"
+}
+},
+{
+name: "月亮",
+en: "The Moon",
+symbol: "🌘",
+keywords: ["情绪", "迷雾", "想象"],
+color: ["雾霾蓝", "#6B7A99"],
+food: "螺蛳粉",
+drink: "热可可",
+avoid: "不要在深夜复盘尴尬瞬间。",
+upright: {
+orientation: "正位",
+stars: 3,
+overall: "今天情绪比较细腻，想象力强，但也容易想多。",
+work: "适合创意和感受类工作，不适合含糊不清的决策。",
+relationship: "别把沉默自动翻译成坏消息。",
+money: "情绪消费风险上升。",
+meme: "我的脑子今晚可以独立拍一部悬疑片。",
+choice: "把感受写下来，不要全靠脑内循环。"
+},
+reversed: {
+orientation: "逆位",
+stars: 3,
+overall: "迷雾正在散开，你会逐渐看清真实情况。",
+work: "之前模糊的问题今天可能出现线索。",
+relationship: "误会有机会澄清。",
+money: "适合检查账单，别被模糊支出偷袭。",
+meme: "脑补剧场今日停播，真相开始上线。",
+choice: "相信事实，而不是恐惧。"
+}
+},
+{
+name: "太阳",
+en: "The Sun",
+symbol: "☀️",
+keywords: ["明朗", "自信", "好消息"],
+color: ["奶油黄", "#F8D76B"],
+food: "番茄牛腩饭",
+drink: "柠檬茶",
+avoid: "不要因为状态好就把所有事情都揽下来。",
+upright: {
+orientation: "正位",
+stars: 5,
+overall: "今天适合让自己被看见，宇宙正在给你打辅助。",
+work: "适合展示成果、主动沟通、争取机会。",
+relationship: "适合表达好感，误会有机会被澄清。",
+money: "可以小小犒劳自己，但别快乐到忘记预算。",
+meme: "今天像手机电量突然回到 88%，还能再战。",
+choice: "主动一点，好运更容易找到你。"
+},
+reversed: {
+orientation: "逆位",
+stars: 3,
+overall: "今天不是没光，只是亮度稍微调低了。",
+work: "别急着证明自己，稳定输出更重要。",
+relationship: "如果没被及时回应，不代表你不重要。",
+money: "不适合为了开心而过度消费。",
+meme: "阳光还在，只是我今天想开省电模式。",
+choice: "降低期待，保持温暖。"
+}
+},
+{
+name: "审判",
+en: "Judgement",
+symbol: "📣",
+keywords: ["觉醒", "复盘", "重启"],
+color: ["清晨橙", "#FFA94D"],
+food: "早餐套餐",
+drink: "热拿铁",
+avoid: "不要一直拖着该回应的问题。",
+upright: {
+orientation: "正位",
+stars: 4,
+overall: "今天适合重启一个计划，也适合给过去的事情一个结论。",
+work: "适合复盘、汇报、提交成果。",
+relationship: "适合把话说清楚，不再反复猜。",
+money: "适合整理账单，做新的预算。",
+meme: "今日系统提示：你有一个人生版本待更新。",
+choice: "面对它，然后重新开始。"
+},
+reversed: {
+orientation: "逆位",
+stars: 2,
+overall: "今天可能有点逃避结论，但问题不会因为静音而消失。",
+work: "别拖延反馈，该说清楚就说清楚。",
+relationship: "别把旧问题留到下一季。",
+money: "避免继续无意识支出。",
+meme: "我不是不处理，我只是把人生消息免打扰了。",
+choice: "先处理最重要的那一个。"
+}
+},
+{
+name: "世界",
+en: "The World",
+symbol: "🌍",
+keywords: ["完成", "圆满", "阶段成果"],
+color: ["极光绿", "#7CFFCB"],
+food: "披萨",
+drink: "葡萄气泡水",
+avoid: "不要因为完成一件事就立刻塞满十件事。",
+upright: {
+orientation: "正位",
+stars: 5,
+overall: "今天适合收尾、庆祝和确认成果。你离完成比想象中更近。",
+work: "适合交付、总结、结束一个阶段。",
+relationship: "适合分享喜悦，关系会更有支持感。",
+money: "可以为阶段成果小小庆祝。",
+meme: "今天不是普通完成，是宇宙盖章：可以下班。",
+choice: "给自己一个正反馈。"
+},
+reversed: {
+orientation: "逆位",
+stars: 3,
+overall: "今天可能差最后一点点，不要在终点前摆烂。",
+work: "收尾细节很重要，别让 99% 卡住交付。",
+relationship: "有些话说完整，别留半句悬念。",
+money: "庆祝可以，别超预算。",
+meme: "进度条 99%，请勿关闭人生窗口。",
+choice: "把最后一步做完。"
+}
+}
+];
+let currentResult = null;
+function getTodayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+function formatToday() {
+  const d = new Date();
+  return d.toLocaleDateString("zh-CN", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    weekday: "long"
+  });
+}
+function hashString(str) {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash);
+}
+function goDraw() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("draw").classList.remove("hidden");
+}
+function backHome() {
+  document.getElementById("draw").classList.add("hidden");
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+}
+
+function drawCard(choiceIndex) {
+  const today = getTodayKey();
+  const cardIndex = Math.floor(Math.random() * cards.length);
+  const isReversed = Math.random() < 0.5;
+  currentResult = {
+    today,
+    cardIndex,
+    isReversed,
+    choiceIndex
+  };
+  localStorage.setItem("cyberTarotResult", JSON.stringify(currentResult));
+  renderResult();
+}
+
+function renderResult() {
+  if (!currentResult) return;
+  const card = cards[currentResult.cardIndex];
+  const meaning = currentResult.isReversed ? card.reversed : card.upright;
+  document.getElementById("draw").classList.add("hidden");
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+  document.getElementById("todayText").textContent = formatToday();
+  document.getElementById("cardName").textContent = `${card.name}`;
+  document.getElementById("orientation").textContent = meaning.orientation;
+  document.getElementById("symbol").textContent = card.symbol;
+  document.getElementById("bigCardTitle").textContent = card.name;
+  document.getElementById("bigCardEn").textContent = card.en;
+  const keywords = document.getElementById("keywords");
+  keywords.innerHTML = "";
+  card.keywords.forEach(k => {
+    const span = document.createElement("span");
+    span.className = "tag";
+    span.textContent = k;
+    keywords.appendChild(span);
+  });
+  document.getElementById("stars").textContent = "★".repeat(meaning.stars) + "☆".repeat(5 - meaning.stars);
+  document.getElementById("overall").textContent = meaning.overall;
+  document.getElementById("work").textContent = meaning.work;
+  document.getElementById("relationship").textContent = meaning.relationship;
+  document.getElementById("money").textContent = meaning.money;
+  document.getElementById("colorDot").style.background = card.color[1];
+  document.getElementById("luckyColor").textContent = `${card.color[0]} ${card.color[1]}`;
+  document.getElementById("food").textContent = `${card.food}。推荐饮品：${card.drink}。`;
+  document.getElementById("meme").textContent = meaning.meme;
+  document.getElementById("choice").textContent = meaning.choice;
+  document.getElementById("avoid").textContent = card.avoid;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function restart() {
+  localStorage.removeItem("cyberTarotResult");
+  currentResult = null;
+  goDraw();
+}
+function copyShareText() {
+  if (!currentResult) return;
+  const card = cards[currentResult.cardIndex];
+  const meaning = currentResult.isReversed ? card.reversed : card.upright;
+  const text =
+`我今天在《赛博塔罗今日签》抽到了「${card.name} · ${meaning.orientation}」。
+
+今日关键词：${card.keywords.join(" / ")}
+综合运势：${"★".repeat(meaning.stars)}${"☆".repeat(5 - meaning.stars)}
+幸运色：${card.color[0]} ${card.color[1]}
+命定外卖：${card.food}
+今日精神状态：${meaning.meme}
+
+本结果仅供娱乐和自我观察，不构成现实决策建议。`;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast("已复制，可以去分享啦");
+  }).catch(() => {
+    showToast("复制失败，请手动截图分享");
+  });
+}
+function showToast(text) {
+  const toast = document.getElementById("toast");
+  toast.textContent = text;
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 1800);
+}
+window.onload = function() {
+  const saved = localStorage.getItem("cyberTarotResult");
+  const today = getTodayKey();
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed.today === today) {
+        currentResult = parsed;
+        renderResult();
+      }
+    } catch (e) {
+      localStorage.removeItem("cyberTarotResult");
+    }
+  }
+};
+</script>
+</body>
+</html>
